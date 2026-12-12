@@ -1,10 +1,10 @@
 {
   "domain": "max_notify",
   "name": "MAX Notify",
+  "after_dependencies": ["camera"],
   "codeowners": [],
   "config_flow": true,
   "dependencies": [],
-  "after_dependencies": ["camera"],
   "documentation": "https://github.com/ABTarakanov/ha-max-notify",
   "integration_type": "service",
   "iot_class": "cloud_polling",

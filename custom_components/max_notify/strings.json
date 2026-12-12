@@ -171,7 +171,7 @@
         },
         "buttons": {
           "name": "Buttons",
-          "description": "List of button rows: {text, callback} or {text, url}. Pressing a callback button fires the max_notify_callback event."
+          "description": "List of button rows; each button has text and either callback or url. Pressing a callback button fires the max_notify_callback event."
         },
         "recipient": {
           "name": "Recipients (ID or name)",

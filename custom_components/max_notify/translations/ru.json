@@ -171,7 +171,7 @@
         },
         "buttons": {
           "name": "Кнопки",
-          "description": "Список рядов кнопок: {text, callback} или {text, url}. Нажатие callback-кнопки создаёт событие max_notify_callback."
+          "description": "Список рядов кнопок; у каждой кнопки есть text и одно из полей — callback или url. Нажатие callback-кнопки создаёт событие max_notify_callback."
         },
         "recipient": {
           "name": "Получатели (ID или имя)",
