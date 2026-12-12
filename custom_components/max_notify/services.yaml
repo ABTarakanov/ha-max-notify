@@ -1,0 +1,62 @@
+send_message:
+  fields:
+    message:
+      required: true
+      example: "⚠️ Протечка в ванной!"
+      selector:
+        text:
+          multiline: true
+    title:
+      example: "Home Assistant"
+      selector:
+        text:
+    entity_id:
+      selector:
+        entity:
+          integration: max_notify
+          domain: notify
+          multiple: true
+    recipient:
+      example: "user:123456, chat:-987654"
+      selector:
+        text:
+          multiple: true
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: max_notify
+    format:
+      default: plain
+      selector:
+        select:
+          translation_key: format
+          options:
+            - plain
+            - markdown
+            - html
+    notify:
+      default: true
+      selector:
+        boolean:
+    disable_link_preview:
+      selector:
+        boolean:
+    photo:
+      example: "/config/www/snapshot.jpg"
+      selector:
+        text:
+          multiple: true
+    camera:
+      selector:
+        entity:
+          domain: camera
+          multiple: true
+    file:
+      example: "/config/www/report.pdf"
+      selector:
+        text:
+          multiple: true
+    buttons:
+      example: '[[{"text": "Перекрыть воду", "callback": "water_off"}], [{"text": "Открыть HA", "url": "https://example.com"}]]'
+      selector:
+        object:

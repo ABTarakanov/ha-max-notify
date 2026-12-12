@@ -1,0 +1,183 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MAX bot",
+        "description": "Create a bot via @MasterBot in MAX (or business.max.ru → Chat bots → Integration) and paste its token.",
+        "data": {
+          "token": "Bot token",
+          "ssl_mode": "Certificate verification",
+          "ca_file": "Path to your CA file (for \"Custom file\")",
+          "api_url": "API URL"
+        },
+        "data_description": {
+          "ssl_mode": "The MAX API uses a Russian Ministry (NUC) certificate. In Auto mode it is downloaded once from gu-st.ru, checked against a pinned fingerprint and stored in /config/.storage.",
+          "api_url": "Leave as is unless MAX changes its domain again."
+        }
+      },
+      "recipients": {
+        "title": "Recipients",
+        "description": "Open {bot} in MAX and press Start or send /id. For a group, add the bot to the chat and send /id there. Then tick \"Refresh list\" and submit.\n\nChats found: {count}. You can also enter IDs manually, comma separated (user:123, chat:-456), or leave empty and add recipients later.",
+        "data": {
+          "selected": "Found chats",
+          "manual": "Manual IDs",
+          "refresh": "Refresh list (don't save)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New bot token",
+        "description": "The MAX bot token is no longer accepted. Enter a valid token.",
+        "data": {
+          "token": "Bot token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid token",
+      "ssl_error": "Could not verify the MAX certificate. Try Auto or Custom file mode.",
+      "cannot_connect": "Cannot connect to the MAX API",
+      "ca_download_failed": "Could not download the Russian CA certificates from gu-st.ru. Download them manually and use Custom file.",
+      "ca_file_missing": "File not found",
+      "updates_failed": "Could not read bot updates. If the bot has a webhook, remove it.",
+      "bad_id": "Invalid ID. Example: user:123456, chat:-987654",
+      "unknown": "Unexpected error, see the log",
+      "ca_file_invalid": "File is not a readable PEM certificate"
+    },
+    "abort": {
+      "already_configured": "This bot is already configured",
+      "reauth_successful": "Token updated",
+      "wrong_bot": "This token belongs to another bot"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MAX settings",
+        "menu_options": {
+          "add_recipients": "Add recipient",
+          "remove_recipients": "Remove recipient",
+          "settings": "Settings"
+        }
+      },
+      "add_recipients": {
+        "title": "Add recipient",
+        "description": "Ask the person to open {bot} in MAX and send /id (or press Start). For a group, add the bot and send /id there. Then tick \"Refresh list\" and submit.\n\nNew chats found: {count}.",
+        "data": {
+          "selected": "Found chats",
+          "manual": "Manual IDs (comma separated)",
+          "refresh": "Refresh list (don't save)"
+        }
+      },
+      "remove_recipients": {
+        "title": "Remove recipients",
+        "data": {
+          "remove": "Remove"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "data": {
+          "polling": "Receive messages and button presses",
+          "only_recipients": "Accept commands only from listed recipients",
+          "reply_id": "Reply to /start and /id with the chat ID",
+          "ssl_mode": "Certificate verification",
+          "ca_file": "CA file path",
+          "api_url": "API URL",
+          "allowed_users": "Who else may control from group chats (user IDs, comma separated)"
+        },
+        "data_description": {
+          "only_recipients": "In group chats, commands and buttons are accepted only from people who are personal recipients or listed below; other group members cannot control anything.",
+          "ssl_mode": "The 'no verification' mode is available only with advanced mode enabled in your profile."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid token",
+      "ssl_error": "Could not verify the MAX certificate. Try Auto or Custom file mode.",
+      "cannot_connect": "Cannot connect to the MAX API",
+      "ca_download_failed": "Could not download the Russian CA certificates from gu-st.ru. Download them manually and use Custom file.",
+      "ca_file_missing": "File not found",
+      "updates_failed": "Could not read bot updates. If the bot has a webhook, remove it.",
+      "bad_id": "Invalid ID. Example: user:123456, chat:-987654",
+      "unknown": "Unexpected error, see the log",
+      "not_loaded": "Integration is not loaded — check the log",
+      "ca_file_invalid": "File is not a readable PEM certificate"
+    },
+    "abort": {
+      "no_recipients": "No recipients yet"
+    }
+  },
+  "selector": {
+    "ssl_mode": {
+      "options": {
+        "auto": "Auto: Russian CA certificates (recommended)",
+        "custom": "Custom CA file",
+        "system": "Standard certificates only",
+        "insecure": "No verification (insecure)"
+      }
+    },
+    "format": {
+      "options": {
+        "plain": "Plain text",
+        "markdown": "Markdown",
+        "html": "HTML"
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Send MAX message",
+      "description": "Send a message (with photos, files and buttons) to MAX bot recipients.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Message text. Long text is split into 4000-character parts."
+        },
+        "title": {
+          "name": "Title",
+          "description": "First line of the message (bold in markdown/html)."
+        },
+        "entity_id": {
+          "name": "Recipients (entities)",
+          "description": "MAX Notify notify entities."
+        },
+        "config_entry_id": {
+          "name": "Bot",
+          "description": "Only needed with several bots."
+        },
+        "format": {
+          "name": "Format",
+          "description": "Text markup."
+        },
+        "notify": {
+          "name": "With sound",
+          "description": "Turn off for a silent notification."
+        },
+        "disable_link_preview": {
+          "name": "No link preview",
+          "description": "Don't show link previews."
+        },
+        "photo": {
+          "name": "Photos",
+          "description": "Local paths (in allowlist_external_dirs) or image URLs."
+        },
+        "camera": {
+          "name": "Camera snapshot",
+          "description": "Attach the current frame from cameras."
+        },
+        "file": {
+          "name": "Files",
+          "description": "Local file paths."
+        },
+        "buttons": {
+          "name": "Buttons",
+          "description": "List of button rows: {text, callback} or {text, url}. Pressing a callback button fires the max_notify_callback event."
+        },
+        "recipient": {
+          "name": "Recipients (ID or name)",
+          "description": "user:123, chat:-456, a bare number or a recipient name (target is an alias). If neither entities nor IDs are given, all recipients."
+        }
+      }
+    }
+  }
+}
